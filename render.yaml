@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: itskilltech-apollo-proxy
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: APOLLO_API_KEY
+        value: kpq_JDTjc3H_iEch8oFoPw
